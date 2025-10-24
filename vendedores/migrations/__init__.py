@@ -1,0 +1,1 @@
+# Este arquivo está vazio e serve como inicializador do pacote de migrações.

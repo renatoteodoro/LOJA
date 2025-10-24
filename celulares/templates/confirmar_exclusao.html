@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir - {{ s }}{% endblock %}
+
+{% block content %}
+<h2>Confirmar exclusão</h2>
+<p>Tem certeza que deseja excluir <strong>{{ s }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button class="btn danger" type="submit">Sim, excluir</button>
+    <a href="{% url 'listar' %}" class="btn outline">Cancelar</a>
+</form>
+{% endblock %}

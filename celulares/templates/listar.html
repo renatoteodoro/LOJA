@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Celulares{% endblock %}
+
+{% block content %}
+<h2>Lista de Celulares</h2>
+<div class="grid">
+    {% for s in celulares %}
+        <article class="card">
+            <div class="card-img">
+                {% if s.foto %}
+                    <img src="{{ s.foto.url }}" alt="{{ s }}">
+                {% else %}
+                    <div class="placeholder">Sem foto</div>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <h3>{{ s.marca }} {{ s.nome }}</h3>
+                <p class="price">R$ {{ s.preco }}</p>
+                <p class="descricao">{{ s.descricao|linebreaksbr }}</p>
+
+                <div class="actions">
+                    <a class="btn" href="{% url 'detalhe' s.pk %}">Ver</a>
+
+                    {% if user.is_superuser %}
+                    <a class="btn outline" href="{% url 'editar' s.pk %}">Editar</a>
+                    <a class="btn danger" href="{% url 'excluir' s.pk %}">Excluir</a>
+                    {% endif %}
+
+                </div>
+                
+
+            </div>
+        </article>
+    {% empty %}
+        <p>Nenhum smartphone cadastrado.</p>
+    {% endfor %}
+</div>
+{% endblock %}

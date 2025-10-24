@@ -1,0 +1,133 @@
+/* Estilos simples e limpos para o projeto de exemplo */
+:root{
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --accent: #2b6cb0;
+    --danger: #e53e3e;
+    --muted: #6b7280;
+}
+*{box-sizing:border-box}
+body{
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: var(--bg);
+    margin:0;
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+}
+.container{width:95%;max-width:1100px;margin:24px auto;}
+
+.site-header{
+    background: white;
+    border-bottom:1px solid #eaeaea;
+    padding:12px 0;
+}
+.site-header .container{display:flex;align-items:center;justify-content:space-between}
+.logo{margin:0;font-size:20px}
+.main-nav a{margin-left:12px;text-decoration:none;color:var(--accent)}
+
+h2{margin-top:0}
+
+.messages{margin-bottom:16px}
+.message{padding:10px;border-radius:6px;margin-bottom:8px}
+.message.success{background:#ecfdf5;color:#065f46;border:1px solid #bbf7d0}
+.message.error{background:#fff5f5;color:#7f1d1d;border:1px solid #fecaca}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.03);overflow:hidden;display:flex;flex-direction:column}
+.card-img{height:180px;display:flex;align-items:center;justify-content:center;background:#fafafa;border-bottom:1px solid #f0f0f0}
+.card-img img{max-width:100%;max-height:100%;object-fit:contain}
+.placeholder{color:var(--muted)}
+
+.card-body{padding:12px;flex:1;display:flex;flex-direction:column}
+.card-body h3{margin:0 0 6px}
+.price{color:var(--accent);font-weight:600;margin:6px 0}
+.descricao{flex:1;color:var(--muted);font-size:14px}
+
+.actions{margin-top:10px;display:flex;gap:6px}
+.btn{display:inline-block;padding:8px 12px;border-radius:6px;background:var(--accent);color:white;text-decoration:none;border:none;cursor:pointer;text-align:center}
+.btn.outline{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.danger{background:var(--danger);color:white}
+.form{background:white;padding:16px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.03)}
+.form p{margin-bottom:10px}
+.form-actions{display:flex;gap:8px;margin-top:8px}
+
+.detalhe{display:flex;gap:18px;align-items:flex-start}
+.detalhe-img{width:320px;height:320px;background:#fafafa;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.detalhe-img img{max-width:100%;max-height:100%;object-fit:contain}
+.detalhe-info{flex:1}
+footer.site-footer{background:#fff;margin-top:34px;padding:18px;border-top:1px solid #eaeaea;text-align:center}
+
+/* ====== Estilo Futurista para o Projeto Loja de Celulares ====== */
+
+body {
+    background: radial-gradient(circle at center, #0a0a1f 0%, #000 100%);
+    color: #e0e8ff;
+    font-family: 'Orbitron', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.projeto-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.titulo-futurista {
+    font-size: 3rem;
+    color: #00f6ff;
+    text-shadow: 0 0 20px #00f6ff, 0 0 40px #0077ff;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+    display: inline-block;
+    padding-bottom: 10px;
+    animation: glowPulse 3s infinite;
+}
+
+.imagem-container {
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.imagem-container:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.4);
+}
+
+.imagem-container img {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    display: block;
+}
+
+/* ====== Animações ====== */
+
+@keyframes glowPulse {
+    0%, 100% {
+        text-shadow: 0 0 10px #00f6ff, 0 0 30px #0077ff;
+    }
+    50% {
+        text-shadow: 0 0 30px #00f6ff, 0 0 60px #00ffff;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* ====== Fim do Estilo Futurista ====== */

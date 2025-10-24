@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Detalhe - {{ s }}{% endblock %}
+
+{% block content %}
+<h2>{{ s.marca }} {{ s.nome }}</h2>
+<div class="detalhe">
+    <div class="detalhe-img">
+        {% if s.foto %}
+            <img src="{{ s.foto.url }}" alt="{{ s }}">
+        {% else %}
+            <div class="placeholder">Sem foto</div>
+        {% endif %}
+    </div>
+    <div class="detalhe-info">
+        <p><strong>Preço:</strong> R$ {{ s.preco }}</p>
+        <p>{{ s.descricao|linebreaksbr }}</p>
+        <p><small>Cadastrado em: {{ s.data_criacao }}</small></p>
+        <p>
+            {% if user.is_superuser %}
+            <a class="btn" href="{% url 'editar' s.pk %}">Editar</a>
+            <a class="btn danger" href="{% url 'excluir' s.pk %}">Excluir</a>
+            {% endif %}
+            <a href="{% url 'listar' %}">Voltar</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
